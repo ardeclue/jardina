@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jardina — cardápio</title>
+<meta name="claude:search" content="Cardápio de vendas mobile da Jardina, cozinha vegetal e agroecológica. Capa com foto, carrossel de destaques, lista enxuta por categoria e uma janela por produto para escolher tamanho, sabor e quantidade; o pedido vai pelo WhatsApp com mensagem pronta, com desconto no PIX. Visual rosa e cacau, com círculos rosa como grafismo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Bagel+Fat+One&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plano: venda primeiro. Capa imersiva, destaques em carrossel, lista enxuta, detalhes só ao tocar. Rosa Jardina + cacau, círculos como grafismo. */
+:root{--blush:#FCEDEC;--creme:#FFF8F6;--rosa:#E9879F;--rosa-d:#D46A86;--rosa-l:#F7D3DC;--cacau:#3A2A1F;--cacau-m:#7A6457;--linha:#EED6D6;--r:20px;--topo:108px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blush);color:var(--cacau);font-family:Montserrat,system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.titulo{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.01em;line-height:1}
+.marca{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400}
+.ph{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--rosa-d);border:1px dashed var(--rosa);border-radius:6px;padding:1px 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<style>
+.capa{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;color:var(--creme);background:var(--rosa)}
+.capa .fundo{position:absolute;inset:0;background:radial-gradient(circle at 85% 18%,#f3a9bb 0 22%,transparent 22.2%),radial-gradient(circle at 8% 70%,#f3a9bb 0 14%,transparent 14.2%),linear-gradient(160deg,#ec93a9,#c9607c)}
+.capa .fundo img{width:100%;height:100%;object-fit:cover;display:block}
+.capa .fundo .ph{position:absolute;top:18px;left:20px;color:var(--creme);border-color:var(--creme)}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(40,24,18,.72) 0%,rgba(40,24,18,.15) 55%,transparent 75%)}
+.capa .wrap{position:relative;z-index:1;width:100%;padding-bottom:36px}
+.pilula{display:inline-flex;align-items:center;gap:7px;background:var(--creme);color:var(--rosa-d);font-size:12px;font-weight:700;letter-spacing:.03em;padding:7px 12px;border-radius:999px;margin-bottom:16px}
+.pilula svg{width:14px;height:14px}
+.capa h1{font-size:clamp(84px,27vw,140px);line-height:.82;margin-bottom:10px}
+.capa .sub{font-size:20px;line-height:1.15;margin-bottom:26px}
+.capa .sub b{font-weight:700}
+.capa .botoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.b-pri{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:999px;background:var(--creme);color:var(--cacau);font-weight:700;font-size:15px}
+.b-pri svg{width:18px;height:18px}
+.capa .pix{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.capa .pix svg{width:16px;height:16px}
+</style>
+<section class="capa" id="inicio">
+  <div class="fundo" id="capaFoto"><span class="ph">foto de capa</span></div>
+  <div class="wrap">
+    <span class="pilula"><i data-lucide="calendar-heart"></i>pedidos até 18/12 · produção limitada</span>
+    <h1 class="marca">Jardina</h1>
+    <p class="sub">cozinha <b>vegetal</b><br>e agroecológica</p>
+    <div class="botoes">
+      <a class="b-pri" href="#destaques"><i data-lucide="utensils"></i>montar minha ceia</a>
+      <span class="pix"><i data-lucide="badge-percent"></i>10% de desconto no PIX</span>
+    </div>
+  </div>
+</section>
+
+<!-- BARRA FIXA: marca + categorias -->
+<style>
+.topo{position:sticky;top:0;z-index:30;background:rgba(252,237,236,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.topo .l1{display:flex;align-items:center;justify-content:space-between;height:52px}
+.topo .marca{font-size:24px;color:var(--rosa)}
+.b-sac{position:relative;width:42px;height:42px;border-radius:50%;background:var(--cacau);color:var(--creme);display:grid;place-items:center}
+.b-sac svg{width:19px;height:19px}
+.b-sac .n{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:var(--rosa);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px;border:2px solid var(--blush)}
+.b-sac .n:empty{display:none}
+.trilho{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 20px 12px;max-width:560px;margin:0 auto;scroll-padding:0 20px}
+.trilho::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--cacau-m);background:transparent;border:1px solid var(--linha);white-space:nowrap;transition:.2s}
+.chip.ativo{background:var(--cacau);border-color:var(--cacau);color:var(--creme)}
+</style>
+<header class="topo" id="topo">
+  <div class="wrap l1">
+    <a class="marca" href="#inicio">Jardina</a>
+    <button class="b-sac" id="abrirSacola" aria-label="Abrir minha ceia"><i data-lucide="shopping-bag"></i><span class="n" id="contador"></span></button>
+  </div>
+  <nav class="trilho" id="trilho" aria-label="Categorias"></nav>
+</header>
+
+<!-- DESTAQUES -->
+<style>
+section[id]{scroll-margin-top:calc(var(--topo) + 8px)}
+.destaques{padding:30px 0 8px}
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.cab h2{font-size:28px;color:var(--rosa)}
+.setas{display:flex;gap:6px}
+.setas button{width:36px;height:36px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;background:var(--creme)}
+.setas svg{width:16px;height:16px}
+.carrossel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px 6px;scroll-padding:0 20px;max-width:560px;margin:0 auto}
+.carrossel::-webkit-scrollbar{display:none}
+.dest{flex:0 0 80%;min-width:0;scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(150deg,var(--rosa-l),var(--rosa));color:var(--creme);text-align:left}
+.dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dest::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(40,24,18,.75),transparent 55%)}
+.dest .ph{position:absolute;top:14px;left:14px;z-index:1;color:var(--creme);border-color:var(--creme)}
+.dest .info{position:absolute;left:18px;right:18px;bottom:18px;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.dest h3{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:700;font-size:21px;line-height:1.05}
+.dest .pr{font-size:14px;font-weight:600;margin-top:6px;opacity:.95}
+.mais{flex:none;width:46px;height:46px;border-radius:50%;background:var(--creme);color:var(--cacau);display:grid;place-items:center}
+.mais svg{width:20px;height:20px}
+</style>
+<section class="destaques" id="destaques">
+  <div class="wrap cab"><h2 class="titulo">destaques</h2><div class="setas"><button id="ant" aria-label="Anterior"><i data-lucide="arrow-left"></i></button><button id="prox" aria-label="Próximo"><i data-lucide="arrow-right"></i></button></div></div>
+  <div class="carrossel" id="carrossel"></div>
+</section>
+
+<!-- VANTAGENS -->
+<style>
+.vant{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px auto 0}
+.v{background:var(--creme);border:1px solid var(--linha);border-radius:18px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.v .ico{width:38px;height:38px;border-radius:12px;background:var(--rosa-l);color:var(--rosa-d);display:grid;place-items:center}
+.v svg{width:19px;height:19px}
+.v p{font-size:12px;font-weight:600;line-height:1.25}
+</style>
+<div class="wrap">
+  <div class="vant">
+    <div class="v"><div class="ico"><i data-lucide="badge-percent"></i></div><p>10% de desconto no PIX</p></div>
+    <div class="v"><div class="ico"><i data-lucide="truck"></i></div><p>frete grátis acima de R$500 no centro sul</p></div>
+    <div class="v"><div class="ico"><i data-lucide="leaf"></i></div><p>sem embalagens de plástico</p></div>
+  </div>
+</div>
+
+<!-- CARDÁPIO -->
+<style>
+.cat{padding:34px 0 0}
+.cat .cab{margin-bottom:6px}
+.cat .cab::after{content:"";flex:1;height:1px;background:var(--cacau-m);opacity:.3;align-self:center}
+.cat .cab h2{order:-1}
+.linha{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--linha)}
+.thumb{width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--rosa-l);display:grid;place-items:center;color:var(--rosa-d)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb svg{width:24px;height:24px;opacity:.7}
+.linha h3{font-size:16px;font-weight:600;line-height:1.25}
+.linha .d{font-size:13px;font-style:italic;font-weight:300;color:var(--cacau-m);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.linha .pr{font-size:14px;font-weight:700;margin-top:5px}
+.linha .pr span{font-weight:400;color:var(--cacau-m);margin-left:8px}
+.linha .mais{width:40px;height:40px;background:var(--cacau);color:var(--creme)}
+.linha .mais svg{width:18px;height:18px}
+</style>
+<main class="wrap" id="menu"></main>
+
+<!-- MANIFESTO -->
+<style>
+.manifesto{position:relative;overflow:hidden;background:var(--rosa);color:var(--creme);margin-top:50px;padding:56px 0}
+.manifesto::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:#f3a9bb;right:-70px;top:-70px}
+.manifesto p{position:relative;font-style:italic;font-weight:300;font-size:22px;line-height:1.35}
+.manifesto b{font-weight:700}
+</style>
+<section class="manifesto">
+  <div class="wrap"><p>Todas as receitas são feitas sem usar derivados animais, e com insumos <b>orgânicos e agroecológicos.</b></p></div>
+</section>
+
+<!-- RODAPÉ -->
+<style>
+.rodape{padding:44px 0 20px;text-align:center}
+.rodape .marca{font-size:64px;color:var(--rosa);line-height:.9}
+.rodape .sub{font-size:15px;margin:8px 0 22px}
+.rodape .sub b{font-weight:700}
+.cts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.cts a{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid var(--linha);background:var(--creme);font-size:14px;font-weight:600}
+.cts svg{width:18px;height:18px}
+.rodape small{display:block;margin-top:18px;font-size:12px;color:var(--cacau-m)}
+</style>
+<footer class="wrap rodape">
+  <div class="marca">Jardina</div>
+  <p class="sub">cozinha <b>vegetal</b> e agroecológica</p>
+  <div class="cts">
+    <a href="https://www.instagram.com/jardina_encantos" target="_blank" rel="noopener"><i data-lucide="instagram"></i>jardina_encantos</a>
+    <a id="waRodape" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>31 97248-4106</a>
+  </div>
+  <small>Retiradas no bairro Serra</small>
+</footer>
+
+<!-- BARRA DE PEDIDO + JANELAS -->
+<style>
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--blush) 60%,transparent)}
+.barra a,.barra button{display:flex;width:100%;max-width:528px;margin:0 auto;align-items:center;justify-content:space-between;gap:10px;padding:16px 22px;border-radius:999px;background:var(--cacau);color:var(--creme);font-weight:700;font-size:15px;box-shadow:0 14px 30px -14px rgba(58,42,31,.7)}
+.barra svg{width:18px;height:18px}
+.barra .esq{display:flex;align-items:center;gap:10px}
+.barra small{font-weight:500;opacity:.8;font-size:13px}
+.veu{position:fixed;inset:0;z-index:50;background:rgba(40,24,18,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.veu.on{opacity:1;pointer-events:auto}
+.jan{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:92svh;overflow:auto;background:var(--creme);border-radius:28px 28px 0 0;transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.jan.on{transform:none}
+.jan .in{max-width:560px;margin:0 auto;padding:0 20px calc(22px + env(safe-area-inset-bottom))}
+.fechar{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;background:var(--creme);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fechar svg{width:18px;height:18px}
+.j-foto{aspect-ratio:16/10;background:linear-gradient(150deg,var(--rosa-l),var(--rosa));position:relative;overflow:hidden}
+.j-foto img{width:100%;height:100%;object-fit:cover}
+.j-foto .ph{position:absolute;left:20px;bottom:16px;color:var(--creme);border-color:var(--creme)}
+.j-cab{padding:20px 0 4px}
+.j-cab h2{font-size:24px}
+.j-cab .d{font-style:italic;font-weight:300;font-size:14px;color:var(--cacau-m);margin-top:8px}
+.grupo{margin-top:18px}
+.rot{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--cacau-m);margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;border:1px solid var(--linha);background:#fff;font-size:14px;text-align:left}
+.opt[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa-l);font-weight:600}
+.opt small{font-weight:600;white-space:nowrap}
+.j-pe{display:flex;align-items:center;gap:10px;margin-top:22px}
+.qtd{display:flex;align-items:center;border:1px solid var(--linha);border-radius:999px;background:#fff;height:52px;flex:none}
+.qtd button{width:42px;height:50px;display:grid;place-items:center}
+.qtd svg{width:16px;height:16px}
+.qtd span{min-width:20px;text-align:center;font-weight:700}
+.b-add{flex:1;height:52px;border-radius:999px;background:var(--cacau);color:var(--creme);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.b-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;height:48px;border-radius:999px;border:1px solid var(--rosa);color:var(--rosa-d);font-weight:600;font-size:14px}
+.b-wa svg{width:17px;height:17px}
+.pixnota{text-align:center;font-size:12px;color:var(--cacau-m);margin-top:10px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--linha);align-items:center}
+.it b{font-weight:600;font-size:15px}
+.it small{font-size:13px;color:var(--cacau-m)}
+.it .qtd{height:38px;grid-row:1/3;grid-column:2}
+.it .qtd button{width:34px;height:36px}
+.tot{padding:16px 0 6px;display:grid;gap:4px}
+.tot div{display:flex;justify-content:space-between;font-size:14px;color:var(--cacau-m)}
+.tot .pix{font-size:18px;font-weight:700;color:var(--cacau)}
+.campos{display:grid;gap:10px;margin:14px 0 18px}
+.campos input{font:inherit;font-size:15px;color:var(--cacau);padding:13px 14px;border-radius:14px;border:1px solid var(--linha);background:#fff;width:100%}
+.b-env{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;background:var(--rosa);color:#fff;font-weight:700;font-size:15px}
+.b-env svg{width:18px;height:18px}
+.vazia{padding:28px 0;text-align:center;color:var(--cacau-m);font-style:italic}
+</style>
+<div class="barra" id="barra"></div>
+<div class="veu" id="veu"></div>
+<aside class="jan" id="janProd" aria-hidden="true"><button class="fechar" data-fechar aria-label="Fechar"><i data-lucide="x"></i></button><div id="prodConteudo"></div></aside>
+<aside class="jan" id="janCeia" aria-hidden="true"><button class="fechar" data-fechar aria-label="Fechar"><i data-lucide="x"></i></button>
+  <div class="in" style="padding-top:22px">
+    <h2 class="titulo" style="font-size:26px;color:var(--rosa)">minha ceia</h2>
+    <div id="itens"></div>
+    <div id="fech">
+      <div class="tot"><div><span>subtotal</span><span id="sub"></span></div><div class="pix"><span>no PIX (10% off)</span><span id="pix"></span></div></div>
+      <div class="campos">
+        <input id="fNome" autocomplete="name" placeholder="Seu nome">
+        <input id="fData" placeholder="Data de retirada ou entrega">
+      </div>
+      <a class="b-env" id="enviar" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>enviar pedido no WhatsApp</a>
+    </div>
+  </div>
+</aside>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+/* ===================== DADOS =====================
+   preco:null → "preço a definir". destaque:true → entra no carrossel.
+   img: link da foto (no Wix: URL de static.wixstatic.com). */
+const WHATSAPP = "5531972484106";
+const DESCONTO_PIX = 0.10;
+const CAPA = "img/capa.jpg";   // link da foto de capa
+
+const CARDAPIO = [
+  { id:"entradas", nome:"entradas", itens:[
+    { id:"trio-antepastos", nome:"Trio de antepastos", desc:"", preco:null, porcao:"", img:"" },
+    { id:"guirlanda-queijinhos", destaque:true, nome:"Guirlanda de queijinhos", desc:"", preco:null, porcao:"", img:"img/guirlanda-queijinhos.jpg" },
+    { id:"salpicao", destaque:true, nome:"Salpicão", desc:"", preco:null, porcao:"", img:"img/salpicao.jpg" },
+  ]},
+  { id:"pratos", nome:"pratos", itens:[
+    { id:"abobora-recheada", destaque:true, nome:"Abóbora recheada", desc:"", preco:null, porcao:"", img:"img/abobora-recheada.jpg" },
+  ]},
+  { id:"tortas", nome:"tortas", itens:[
+    { id:"torta-rustica", nome:"Torta rústica", img:"",
+      desc:"Massa semi integral, feita com farinha de trigo orgânica e azeite extra virgem. Recheio de creme de castanha, coberto com um dos sabores abaixo:",
+      variacoes:[ {nome:"Pequena", porcao:"4 porções", preco:70}, {nome:"Grande", porcao:"10 porções", preco:160} ],
+      sabores:["Berinjela com cebola caramelizada e lascas de castanha","Abobrinha com tomatinho e pesto","Cogumelos"] },
+    { id:"quiche-cogumelos", destaque:true, nome:"Quiche de cogumelos", desc:"", preco:null, porcao:"", img:"img/quiche-cogumelos.jpg" },
+  ]},
+  { id:"acompanhamentos", nome:"acompanhamentos", itens:[
+    { id:"cuscuz-tropical", nome:"Cuscuz tropical", desc:"com flocão de milho não transgênico e castanhas", preco:79, porcao:"500g", img:"" },
+    { id:"arroz-lentilha", nome:"Arroz com lentilha", desc:"", preco:55, porcao:"750g", img:"img/arroz-lentilha.jpg" },
+    { id:"farofa-abacaxi", nome:"Farofa com abacaxi", desc:"", preco:null, porcao:"", img:"img/farofa-abacaxi.jpg" },
+  ]},
+];
+/* ================================================= */
+
+const $ = s => document.querySelector(s);
+const brl = v => "R$" + Math.round(v).toLocaleString("pt-BR");
+const wa = m => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
+const todos = CARDAPIO.flatMap(c => c.itens);
+const acha = id => todos.find(p => p.id === id);
+const precoBase = p => p.variacoes ? Math.min(...p.variacoes.map(v => v.preco)) : p.preco;
+const precoTxt = p => { const b = precoBase(p); return b == null ? `<span class="ph">preço a definir</span>` : (p.variacoes ? "a partir de " : "") + brl(b); };
+const ico = () => window.lucide && lucide.createIcons();
+
+let ceia = [];
+try { ceia = JSON.parse(localStorage.getItem("jardina-ceia") || "[]"); } catch(e) {}
+const salvar = () => { try { localStorage.setItem("jardina-ceia", JSON.stringify(ceia)); } catch(e) {} };
+
+/* ---------- render ---------- */
+if (CAPA) $("#capaFoto").innerHTML = `<img src="${CAPA}" alt="">`;
+$("#trilho").innerHTML = `<a class="chip" href="#destaques" data-alvo="destaques">destaques</a>` + CARDAPIO.map(c => `<a class="chip" href="#${c.id}" data-alvo="${c.id}">${c.nome}</a>`).join("");
+
+$("#carrossel").innerHTML = todos.filter(p => p.destaque).map(p => `
+  <button class="dest" data-abrir="${p.id}">
+    ${p.img ? `<img src="${p.img}" alt="${p.nome}">` : `<span class="ph">foto</span>`}
+    <div class="info"><div><h3>${p.nome}</h3><div class="pr">${precoTxt(p)}</div></div><span class="mais"><i data-lucide="plus"></i></span></div>
+  </button>`).join("");
+
+$("#menu").innerHTML = CARDAPIO.map(c => `
+  <section class="cat" id="${c.id}">
+    <div class="cab"><h2 class="titulo">${c.nome}</h2></div>
+    ${c.itens.map(p => `
+      <button class="linha" data-abrir="${p.id}">
+        <span class="thumb">${p.img ? `<img src="${p.img}" alt="">` : `<i data-lucide="image"></i>`}</span>
+        <span><h3>${p.nome}</h3>${p.desc ? `<span class="d">${p.desc}</span>` : ""}<div class="pr">${precoTxt(p)}${!p.variacoes && p.porcao ? `<span>${p.porcao}</span>` : ""}</div></span>
+        <span class="mais"><i data-lucide="plus"></i></span>
+      </button>`).join("")}
+  </section>`).join("");
+
+$("#waRodape").href = wa("Olá! Quero fazer um pedido para meu natal!");
+
+/* ---------- janelas ---------- */
+const abrirJan = id => { $("#veu").classList.add("on"); $(id).classList.add("on"); $(id).setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; };
+const fecharJan = () => { document.querySelectorAll(".jan").forEach(j => { j.classList.remove("on"); j.setAttribute("aria-hidden","true"); }); $("#veu").classList.remove("on"); document.body.style.overflow=""; };
+$("#veu").onclick = fecharJan;
+document.addEventListener("click", e => { if (e.target.closest("[data-fechar]")) fecharJan(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") fecharJan(); });
+
+/* ---------- produto ---------- */
+let atual = null;
+function abrirProduto(id){
+  const p = acha(id);
+  atual = { p, v: p.variacoes ? p.variacoes.length - 1 : 0, s: 0, q: 1 };
+  desenhaProduto(); abrirJan("#janProd");
+}
+function calc(){
+  const { p, v, s, q } = atual;
+  const va = p.variacoes ? p.variacoes[v] : null;
+  const preco = va ? va.preco : p.preco;
+  const detalhe = [va ? `${va.nome} (${va.porcao})` : (p.porcao || ""), p.sabores ? `sabor ${p.sabores[s]}` : ""].filter(Boolean).join(", ");
+  return { preco, detalhe, total: preco != null ? preco * q : null };
+}
+function desenhaProduto(){
+  const { p, v, s, q } = atual, c = calc();
+  $("#prodConteudo").innerHTML = `
+    <div class="j-foto">${p.img ? `<img src="${p.img}" alt="${p.nome}">` : `<span class="ph">foto do prato</span>`}</div>
+    <div class="in">
+      <div class="j-cab"><h2 class="titulo">${p.nome}</h2>${p.desc ? `<p class="d">${p.desc}</p>` : `<p class="d"><span class="ph">descrição a definir</span></p>`}</div>
+      ${p.variacoes ? `<div class="grupo"><div class="rot">tamanho</div><div class="opts">${p.variacoes.map((x,i)=>`<button class="opt" data-v="${i}" aria-pressed="${i===v}"><span>${x.nome} · ${x.porcao}</span><small>${brl(x.preco)}</small></button>`).join("")}</div></div>` : ""}
+      ${p.sabores ? `<div class="grupo"><div class="rot">sabor</div><div class="opts">${p.sabores.map((x,i)=>`<button class="opt" data-s="${i}" aria-pressed="${i===s}"><span>${x}</span></button>`).join("")}</div></div>` : ""}
+      <div class="j-pe">
+        <div class="qtd"><button data-q="-1" aria-label="Diminuir"><i data-lucide="minus"></i></button><span>${q}</span><button data-q="1" aria-label="Aumentar"><i data-lucide="plus"></i></button></div>
+        <button class="b-add" id="addCeia"><span>adicionar à ceia</span><span>${c.total != null ? brl(c.total) : ""}</span></button>
+      </div>
+      <a class="b-wa" target="_blank" rel="noopener" href="${wa(`Olá, Jardina! Quero encomendar:\n• ${q}x ${p.nome}${c.detalhe ? " — " + c.detalhe : ""}${c.total != null ? " — " + brl(c.total) + " (" + brl(c.total*(1-DESCONTO_PIX)) + " no PIX)" : ""}\n\nPodem me confirmar a disponibilidade?`)}"><i data-lucide="message-circle"></i>pedir só este no WhatsApp</a>
+      ${c.total != null ? `<p class="pixnota">${brl(c.total*(1-DESCONTO_PIX))} no PIX</p>` : ""}
+    </div>`;
+  ico();
+}
+$("#janProd").addEventListener("click", e => {
+  if (!atual) return;
+  const o = e.target.closest(".opt"), q = e.target.closest("[data-q]");
+  if (o){ if (o.dataset.v != null) atual.v = +o.dataset.v; if (o.dataset.s != null) atual.s = +o.dataset.s; desenhaProduto(); }
+  else if (q){ atual.q = Math.max(1, Math.min(30, atual.q + +q.dataset.q)); desenhaProduto(); }
+  else if (e.target.closest("#addCeia")){
+    const { p, v, s, q:qt } = atual, chave = `${p.id}|${v}|${s}`;
+    const ja = ceia.find(x => x.chave === chave);
+    ja ? ja.qtd += qt : ceia.push({ chave, id:p.id, v, s, qtd:qt });
+    salvar(); atualizaCeia(); fecharJan();
+  }
+});
+document.addEventListener("click", e => { const b = e.target.closest("[data-abrir]"); if (b) abrirProduto(b.dataset.abrir); });
+
+/* ---------- minha ceia ---------- */
+function linhaCeia(x){
+  const p = acha(x.id); const va = p.variacoes ? p.variacoes[x.v] : null;
+  const preco = va ? va.preco : p.preco;
+  const detalhe = [va ? `${va.nome} (${va.porcao})` : (p.porcao || ""), p.sabores ? `sabor ${p.sabores[x.s]}` : ""].filter(Boolean).join(", ");
+  return { p, preco, detalhe, qtd:x.qtd };
+}
+function atualizaCeia(){
+  ceia = ceia.filter(x => acha(x.id) && x.qtd > 0);
+  const L = ceia.map(linhaCeia);
+  const n = L.reduce((a,i)=>a+i.qtd,0), sub = L.reduce((a,i)=>a+(i.preco||0)*i.qtd,0), aDef = L.some(i=>i.preco==null);
+  $("#contador").textContent = n || "";
+  $("#barra").innerHTML = n
+    ? `<button id="verCeia"><span class="esq"><i data-lucide="shopping-bag"></i>ver minha ceia · ${n}</span><span>${sub ? brl(sub*(1-DESCONTO_PIX)) + (aDef?"+":"") + " <small>no PIX</small>" : ""}</span></button>`
+    : `<a href="#destaques"><span class="esq"><i data-lucide="utensils"></i>montar minha ceia</span><i data-lucide="arrow-right"></i></a>`;
+  if (n) $("#verCeia").onclick = () => abrirJan("#janCeia");
+  $("#fech").style.display = n ? "" : "none";
+  $("#itens").innerHTML = n ? L.map((i,k)=>`<div class="it"><b>${i.p.nome}</b><div class="qtd"><button data-k="${k}" data-d="-1" aria-label="Diminuir"><i data-lucide="minus"></i></button><span>${i.qtd}</span><button data-k="${k}" data-d="1" aria-label="Aumentar"><i data-lucide="plus"></i></button></div><small>${[i.detalhe, i.preco!=null?brl(i.preco*i.qtd):"preço a definir"].filter(Boolean).join(" · ")}</small></div>`).join("") : `<p class="vazia">Sua ceia ainda está vazia.</p>`;
+  $("#sub").textContent = sub ? brl(sub) + (aDef ? " + itens a definir" : "") : "a definir";
+  $("#pix").textContent = sub ? brl(sub*(1-DESCONTO_PIX)) : "—";
+  montaEnvio(); ico();
+}
+function montaEnvio(){
+  const L = ceia.map(linhaCeia), sub = L.reduce((a,i)=>a+(i.preco||0)*i.qtd,0);
+  const nome = $("#fNome").value.trim(), data = $("#fData").value.trim();
+  let m = `Olá, Jardina!${nome ? " Aqui é " + nome + "." : ""} Quero encomendar minha ceia:\n\n`;
+  m += L.map(i => `• ${i.qtd}x ${i.p.nome}${i.detalhe ? " — " + i.detalhe : ""}${i.preco!=null ? " — " + brl(i.preco*i.qtd) : ""}`).join("\n");
+  if (sub) m += `\n\nSubtotal: ${brl(sub)}\nNo PIX (10% off): ${brl(sub*(1-DESCONTO_PIX))}`;
+  if (data) m += `\nRetirada/entrega: ${data}`;
+  m += `\n\nPodem me confirmar a disponibilidade?`;
+  $("#enviar").href = wa(m);
+}
+$("#itens").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if(!b) return; ceia[+b.dataset.k].qtd += +b.dataset.d; salvar(); atualizaCeia(); });
+["#fNome","#fData"].forEach(s => $(s).addEventListener("input", montaEnvio));
+
+/* ---------- âncoras: mede a barra fixa e marca a categoria visível ---------- */
+const mede = () => document.documentElement.style.setProperty("--topo", $("#topo").offsetHeight + "px");
+mede(); addEventListener("resize", mede);
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", e => {
+  e.preventDefault(); const alvo = document.getElementById(c.dataset.alvo);
+  window.scrollTo({ top: alvo.getBoundingClientRect().top + scrollY - $("#topo").offsetHeight - 8, behavior: "smooth" });
+}));
+const marca = id => document.querySelectorAll(".chip").forEach(c => { const on = c.dataset.alvo === id; c.classList.toggle("ativo", on);
+  if (on) { const t = $("#trilho"); t.scrollTo({ left: c.offsetLeft - t.clientWidth/2 + c.offsetWidth/2, behavior: "smooth" }); } });
+const obs = new IntersectionObserver(es => es.forEach(en => en.isIntersecting && marca(en.target.id)), { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll("section[id]:not(#inicio)").forEach(s => obs.observe(s));
+
+/* ---------- carrossel ---------- */
+const car = $("#carrossel");
+const passo = d => { const f = car.querySelector(".dest"); if (f) car.scrollBy({ left: d * (f.offsetWidth + 12), behavior: "smooth" }); };
+$("#ant").onclick = () => passo(-1); $("#prox").onclick = () => passo(1);
+car.addEventListener("keydown", e => { if (e.key === "ArrowRight") passo(1); if (e.key === "ArrowLeft") passo(-1); });
+
+atualizaCeia(); ico();
+</script>
+</body>
+</html>

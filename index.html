@@ -22,6 +22,8 @@ a{color:inherit;text-decoration:none}
 .ph{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--rosa-d);border:1px dashed var(--rosa);border-radius:6px;padding:1px 6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
 </head>
 <body>
 
@@ -35,7 +37,7 @@ a{color:inherit;text-decoration:none}
 .capa .wrap{position:relative;z-index:1;width:100%;padding-bottom:36px}
 .pilula{display:inline-flex;align-items:center;gap:7px;background:var(--creme);color:var(--rosa-d);font-size:12px;font-weight:700;letter-spacing:.03em;padding:7px 12px;border-radius:999px;margin-bottom:16px}
 .pilula svg{width:14px;height:14px}
-.capa h1{font-size:clamp(84px,27vw,140px);line-height:.82;margin-bottom:10px}
+.capa h1{margin-bottom:12px}.logo-capa img{display:block;width:min(88%,420px);height:auto;filter:drop-shadow(0 2px 10px rgba(40,24,18,.25))}
 .capa .sub{font-size:20px;line-height:1.15;margin-bottom:26px}
 .capa .sub b{font-weight:700}
 .capa .botoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -48,7 +50,7 @@ a{color:inherit;text-decoration:none}
   <div class="fundo" id="capaFoto"><span class="ph">foto de capa</span></div>
   <div class="wrap">
     <span class="pilula"><i data-lucide="calendar-heart"></i>pedidos até 18/12 · produção limitada</span>
-    <h1 class="marca">Jardina</h1>
+    <h1 class="logo-capa"><img src="img/logo-capa.png" alt="Jardina"></h1>
     <p class="sub">cozinha <b>vegetal</b><br>e agroecológica</p>
     <div class="botoes">
       <a class="b-pri" href="#destaques"><i data-lucide="utensils"></i>montar minha ceia</a>
@@ -70,10 +72,11 @@ a{color:inherit;text-decoration:none}
 .trilho::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--cacau-m);background:transparent;border:1px solid var(--linha);white-space:nowrap;transition:.2s}
 .chip.ativo{background:var(--cacau);border-color:var(--cacau);color:var(--creme)}
+.logo-topo img{display:block;height:30px;width:auto}
 </style>
 <header class="topo" id="topo">
   <div class="wrap l1">
-    <a class="marca" href="#inicio">Jardina</a>
+    <a class="logo-topo" href="#inicio"><img src="img/logo-rosa.png" alt="Jardina" height="30"></a>
     <button class="b-sac" id="abrirSacola" aria-label="Abrir minha ceia"><i data-lucide="shopping-bag"></i><span class="n" id="contador"></span></button>
   </div>
   <nav class="trilho" id="trilho" aria-label="Categorias"></nav>
@@ -160,11 +163,11 @@ section[id]{scroll-margin-top:calc(var(--topo) + 8px)}
 .cts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .cts a{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid var(--linha);background:var(--creme);font-size:14px;font-weight:600}
 .cts svg{width:18px;height:18px}
+.logo-rodape{display:block;width:min(78%,300px);height:auto;margin:0 auto 22px}
 .rodape small{display:block;margin-top:18px;font-size:12px;color:var(--cacau-m)}
 </style>
 <footer class="wrap rodape">
-  <div class="marca">Jardina</div>
-  <p class="sub">cozinha <b>vegetal</b> e agroecológica</p>
+  <img class="logo-rodape" src="img/logo-rodape.png" alt="Jardina · cozinha vegetal e agroecológica">
   <div class="cts">
     <a href="https://www.instagram.com/jardina_encantos" target="_blank" rel="noopener"><i data-lucide="instagram"></i>jardina_encantos</a>
     <a id="waRodape" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>31 97248-4106</a>
@@ -252,6 +255,7 @@ const CARDAPIO = [
   { id:"entradas", nome:"entradas", itens:[
     { id:"trio-antepastos", nome:"Trio de antepastos", desc:"", preco:null, porcao:"", img:"" },
     { id:"guirlanda-queijinhos", destaque:true, nome:"Guirlanda de queijinhos", desc:"", preco:null, porcao:"", img:"img/guirlanda-queijinhos.jpg" },
+    { id:"empadinhas", nome:"Empadinhas", desc:"", preco:null, porcao:"", img:"img/empadinhas.jpg" },
     { id:"salpicao", destaque:true, nome:"Salpicão", desc:"", preco:null, porcao:"", img:"img/salpicao.jpg" },
   ]},
   { id:"pratos", nome:"pratos", itens:[
@@ -268,6 +272,12 @@ const CARDAPIO = [
     { id:"cuscuz-tropical", nome:"Cuscuz tropical", desc:"com flocão de milho não transgênico e castanhas", preco:79, porcao:"500g", img:"" },
     { id:"arroz-lentilha", nome:"Arroz com lentilha", desc:"", preco:55, porcao:"750g", img:"img/arroz-lentilha.jpg" },
     { id:"farofa-abacaxi", nome:"Farofa com abacaxi", desc:"", preco:null, porcao:"", img:"img/farofa-abacaxi.jpg" },
+  ]},
+  { id:"sobremesas", nome:"sobremesas", itens:[
+    { id:"docinhos", destaque:true, nome:"Docinhos", img:"img/docinhos.jpg", rotuloVar:"sabor",
+      desc:"Os doces são adoçados com frutas, não contém açúcar. Adequados para crianças à partir de 9 meses de idade.",
+      variacoes:[ {nome:"Abacaxi com coco", porcao:"16 unidades", preco:75}, {nome:"Cacau com castanhas", porcao:"16 unidades", preco:75},
+                  {nome:"Damasco com laranja", porcao:"16 unidades", preco:79}, {nome:"Tâmara com amendoim", porcao:"16 unidades", preco:75} ] },
   ]},
 ];
 /* ================================================= */
@@ -319,7 +329,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fecharJan();
 let atual = null;
 function abrirProduto(id){
   const p = acha(id);
-  atual = { p, v: p.variacoes ? p.variacoes.length - 1 : 0, s: 0, q: 1 };
+  atual = { p, v: p.variacoes && !p.rotuloVar ? p.variacoes.length - 1 : 0, s: 0, q: 1 };
   desenhaProduto(); abrirJan("#janProd");
 }
 function calc(){
@@ -335,7 +345,7 @@ function desenhaProduto(){
     <div class="j-foto">${p.img ? `<img src="${p.img}" alt="${p.nome}">` : `<span class="ph">foto do prato</span>`}</div>
     <div class="in">
       <div class="j-cab"><h2 class="titulo">${p.nome}</h2>${p.desc ? `<p class="d">${p.desc}</p>` : `<p class="d"><span class="ph">descrição a definir</span></p>`}</div>
-      ${p.variacoes ? `<div class="grupo"><div class="rot">tamanho</div><div class="opts">${p.variacoes.map((x,i)=>`<button class="opt" data-v="${i}" aria-pressed="${i===v}"><span>${x.nome} · ${x.porcao}</span><small>${brl(x.preco)}</small></button>`).join("")}</div></div>` : ""}
+      ${p.variacoes ? `<div class="grupo"><div class="rot">${p.rotuloVar || "tamanho"}</div><div class="opts">${p.variacoes.map((x,i)=>`<button class="opt" data-v="${i}" aria-pressed="${i===v}"><span>${x.nome} · ${x.porcao}</span><small>${brl(x.preco)}</small></button>`).join("")}</div></div>` : ""}
       ${p.sabores ? `<div class="grupo"><div class="rot">sabor</div><div class="opts">${p.sabores.map((x,i)=>`<button class="opt" data-s="${i}" aria-pressed="${i===s}"><span>${x}</span></button>`).join("")}</div></div>` : ""}
       <div class="j-pe">
         <div class="qtd"><button data-q="-1" aria-label="Diminuir"><i data-lucide="minus"></i></button><span>${q}</span><button data-q="1" aria-label="Aumentar"><i data-lucide="plus"></i></button></div>

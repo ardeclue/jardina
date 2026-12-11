@@ -208,6 +208,8 @@ section[id]{scroll-margin-top:calc(var(--topo) + 8px)}
 .qtd span{min-width:20px;text-align:center;font-weight:700}
 .b-add{flex:1;height:52px;border-radius:999px;background:var(--cacau);color:var(--creme);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
 .b-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;height:48px;border-radius:999px;border:1px solid var(--rosa);color:var(--rosa-d);font-weight:600;font-size:14px}
+.b-add[disabled],.b-wa.off{opacity:.45;pointer-events:none}
+.opt svg{width:16px;height:16px;color:var(--rosa-d);flex:none}
 .b-wa svg{width:17px;height:17px}
 .pixnota{text-align:center;font-size:12px;color:var(--cacau-m);margin-top:10px}
 .it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--linha);align-items:center}
@@ -259,33 +261,46 @@ section[id]{scroll-margin-top:calc(var(--topo) + 8px)}
 const WHATSAPP = "5531972484106";
 const DESCONTO_PIX = 0.10;
 /* PIX: com a chave preenchida, a "minha ceia" mostra um QR code com o valor total já com desconto */
-const PIX = { chave:"", nome:"JARDINA", cidade:"BELO HORIZONTE" };
+const PIX = { chave:"jardinaencantos@gmail.com", nome:"JARDINA", cidade:"BELO HORIZONTE" };
 const CAPA = "img/capa.jpg";   // link da foto de capa
 
 const CARDAPIO = [
   { id:"entradas", nome:"entradas", itens:[
-    { id:"trio-antepastos", nome:"Trio de antepastos", desc:"", preco:null, porcao:"", img:"" },
-    { id:"guirlanda-queijinhos", destaque:true, nome:"Guirlanda de queijinhos", desc:"Queijo vegetal de castanha de caju agroecológica, tomatinho orgânico, azeitonas pretas e verdes, forrados com molho pesto de manjericão.", preco:168, porcao:"4 a 6 pessoas", img:"img/guirlanda-queijinhos.jpg" },
-    { id:"empadinhas", nome:"Empadinhas", desc:"", preco:null, porcao:"", img:"img/empadinhas.jpg" },
-    { id:"salpicao", destaque:true, nome:"Salpicão", desc:"Salpicão com cenoura, tofu defumado e cheiro verde orgânicos e creme de castanha de caju agroecológica.", preco:98, porcao:"4 a 6 pessoas", img:"img/salpicao.jpg" },
+    { id:"trio-antepastos", nome:"Trio de antepastos", img:"", preco:107, porcao:"3 unid de 220g",
+      desc:"Três potinhos de 220g cada, pra você escolher entre os seguintes sabores:",
+      escolha:3, sabores:["Antepasto de abobrinha com cogumelos","Ceviche de coco","Pesto de manjericão","Maionese de abacate","Patê de beterraba com alho assado"] },
+    { id:"guirlanda-queijinhos", destaque:true, nome:"Guirlanda de queijinhos", preco:168, porcao:"4 a 6 pessoas", img:"img/guirlanda-queijinhos.jpg",
+      desc:"Guirlanda de queijinhos vegetais de castanha de caju agroecológica, tomate cereja orgânico, azeitonas pretas e verdes, forrada com um refrescante molho pesto de manjericão." },
+    { id:"empadinhas", nome:"Empadinhas", preco:71, porcao:"12 unidades", img:"img/empadinhas.jpg",
+      desc:"Massa sem glúten de grão de bico e azeite extra virgem, com recheio de creme de castanha fermentado, molho pesto de manjericão e abobrinha" },
+    { id:"salpicao", destaque:true, nome:"Salpicão", preco:98, porcao:"4 a 6 pessoas", img:"img/salpicao.jpg",
+      desc:"Salpicão com cenoura orgânica, tofu defumado, cheiro verde orgânico e creme de castanha de caju agroecológica." },
   ]},
   { id:"pratos", nome:"pratos", itens:[
-    { id:"abobora-recheada", destaque:true, nome:"Abóbora recheada", desc:"Abóbora moranga orgânica servida inteira, recheada com mix de cogumelos orgânicos e palmito pupunha da agricultura familiar, com creme branco de castanha de caju agroecológica.", preco:248, porcao:"8 a 10 pessoas", img:"img/abobora-recheada.jpg" },
+    { id:"abobora-recheada", destaque:true, nome:"Abóbora recheada", preco:248, porcao:"8 a 10 pessoas", img:"img/abobora-recheada.jpg",
+      desc:"Abóbora moranga orgânica servida inteira, recheada com mix de cogumelos orgânicos e palmito pupunha da agricultura familiar, com creme branco de castanha de caju agroecológica." },
   ]},
   { id:"tortas", nome:"tortas", itens:[
-    { id:"torta-rustica", nome:"Torta rústica", img:"",
-      desc:"Massa semi integral, feita com farinha de trigo orgânica e azeite extra virgem. Recheio de creme de castanha, coberto com um dos sabores abaixo:",
-      variacoes:[ {nome:"Pequena", porcao:"4 porções", preco:70}, {nome:"Grande", porcao:"10 porções", preco:160} ],
-      sabores:["Berinjela com cebola caramelizada e lascas de castanha","Abobrinha com tomatinho e pesto","Cogumelos"] },
-    { id:"quiche-cogumelos", destaque:true, nome:"Quiche de cogumelos", desc:"", preco:null, porcao:"", img:"img/quiche-cogumelos.jpg" },
+    { id:"torta-rustica", nome:"Torta rústica", preco:170, porcao:"8 a 12 fatias", img:"",
+      desc:"Massa crocante semi integral de farinhas orgânicas, recheio de creme de castanha de caju agroecológica fermentado, nos sabores: pesto de manjericão e abobrinha; berinjela com cebola roxa caramelizada e lascas de castanha; mix de cogumelos",
+      sabores:["pesto de manjericão e abobrinha", "berinjela com cebola roxa caramelizada e lascas de castanha", "mix de cogumelos"] },
+    { id:"quiche-sem-gluten", destaque:true, nome:"Quiche sem glúten", preco:170, porcao:"8 a 12 fatias", img:"img/quiche-cogumelos.jpg",
+      desc:"Massa de grão de bico e azeite extra virgem, recheio de creme de castanha de caju agroecológica fermentado, nos sabores: pesto de manjericão e abobrinha; berinjela com cebola roxa caramelizada e lascas de castanha; mix de cogumelos",
+      sabores:["pesto de manjericão e abobrinha", "berinjela com cebola roxa caramelizada e lascas de castanha", "mix de cogumelos"] },
   ]},
   { id:"acompanhamentos", nome:"acompanhamentos", itens:[
-    { id:"trio-acompanhamentos", destaque:true, nome:"Trio (arroz, farofa e salpicão)", desc:"", preco:260, porcao:"", img:"img/arroz-lentilha.jpg" },
-    { id:"arroz-lentilha", nome:"Arroz com lentilha", desc:"Arroz branco orgânico da agricultura familiar, com lentilha e sementes tostadas.", preco:88, porcao:"4 a 6 pessoas", img:"img/arroz-lentilha.jpg" },
-    { id:"cuscuz-tropical", nome:"Cuscuz tropical", desc:"Farofa feita com flocão de milho não transgênico, da agricultura familiar, com abacaxi orgânico grelhado em cubos, castanhas e cheiro verde.", preco:88, porcao:"4 a 6 pessoas", img:"img/farofa-abacaxi.jpg" },
+    { id:"trio-acompanhamentos", destaque:true, nome:"Trio (arroz, farofa e salpicão)", desc:"", preco:250, porcao:"", img:"img/arroz-lentilha.jpg" },
+    { id:"arroz-lentilha", nome:"Arroz com lentilha", preco:88, porcao:"4 a 6 pessoas", img:"img/arroz-lentilha.jpg",
+      desc:"Arroz branco orgânico da agricultura familiar, com lentilha e sementes tostadas." },
+    { id:"cuscuz-tropical", nome:"Cuscuz tropical", preco:88, porcao:"4 a 6 pessoas", img:"img/farofa-abacaxi.jpg",
+      desc:"Farofa feita com flocão de milho da agricultura familiar, abacaxi orgânico grelhado em cubos, castanhas e cheiro verde." },
   ]},
   { id:"sobremesas", nome:"sobremesas", itens:[
-    { id:"docinhos", destaque:true, nome:"Docinhos", img:"img/docinhos.jpg", rotuloVar:"sabor",
+    { id:"torta-jardina", destaque:true, nome:"Torta Jardina", img:"", rotuloSab:"recheio",
+      desc:"Base de maçã com tâmaras e castanhas, recheio de creme de baunilha ou frutas vermelhas, finalizada com frutas frescas e flores comestíveis.",
+      variacoes:[ {nome:"25cm", porcao:"", preco:170}, {nome:"18cm", porcao:"", preco:143} ],
+      sabores:["creme de baunilha","frutas vermelhas"] },
+    { id:"docinhos", nome:"Docinhos", img:"img/docinhos.jpg", rotuloVar:"sabor",
       desc:"Os doces são adoçados com frutas, não contém açúcar. Adequados para crianças à partir de 9 meses de idade.",
       variacoes:[ {nome:"Abacaxi com coco", porcao:"16 unidades", preco:75}, {nome:"Cacau com castanhas", porcao:"16 unidades", preco:75},
                   {nome:"Damasco com laranja", porcao:"16 unidades", preco:79}, {nome:"Tâmara com amendoim", porcao:"16 unidades", preco:75} ] },
@@ -311,6 +326,13 @@ function pixCodigo(valor){
 const acha = id => todos.find(p => p.id === id);
 const precoBase = p => p.variacoes ? Math.min(...p.variacoes.map(v => v.preco)) : p.preco;
 const precoTxt = p => { const b = precoBase(p); return b == null ? `<span class="ph">preço a definir</span>` : (p.variacoes ? "a partir de " : "") + brl(b); };
+function detalheDe(p, v, s, m){
+  const va = p.variacoes ? p.variacoes[v] : null;
+  const tam = va ? va.nome + (va.porcao ? ` (${va.porcao})` : "") : (p.porcao || "");
+  const sab = p.escolha ? (m && m.length ? `sabores: ${m.map(i => p.sabores[i]).join(", ")}` : "")
+            : p.sabores ? `${p.rotuloSab || "sabor"} ${p.sabores[s]}` : "";
+  return [tam, sab].filter(Boolean).join(", ");
+}
 const ico = () => window.lucide && lucide.createIcons();
 
 let ceia = [];
@@ -351,29 +373,30 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fecharJan();
 let atual = null;
 function abrirProduto(id){
   const p = acha(id);
-  atual = { p, v: p.variacoes && !p.rotuloVar ? p.variacoes.length - 1 : 0, s: 0, q: 1 };
+  atual = { p, v: p.variacoes && !p.rotuloVar ? p.variacoes.length - 1 : 0, s: 0, m: [], q: 1 };
   desenhaProduto(); abrirJan("#janProd");
 }
 function calc(){
   const { p, v, s, q } = atual;
   const va = p.variacoes ? p.variacoes[v] : null;
   const preco = va ? va.preco : p.preco;
-  const detalhe = [va ? `${va.nome} (${va.porcao})` : (p.porcao || ""), p.sabores ? `sabor ${p.sabores[s]}` : ""].filter(Boolean).join(", ");
+  const detalhe = detalheDe(p, v, s, atual.m);
   return { preco, detalhe, total: preco != null ? preco * q : null };
 }
 function desenhaProduto(){
-  const { p, v, s, q } = atual, c = calc();
+  const { p, v, s, q } = atual, c = calc(), falta = p.escolha ? p.escolha - atual.m.length : 0;
   $("#prodConteudo").innerHTML = `
     <div class="j-foto">${p.img ? `<img src="${p.img}" alt="${p.nome}">` : `<span class="ph">foto do prato</span>`}</div>
     <div class="in">
       <div class="j-cab"><h2 class="titulo">${p.nome}</h2>${p.desc ? `<p class="d">${p.desc}</p>` : `<p class="d"><span class="ph">descrição a definir</span></p>`}</div>
-      ${p.variacoes ? `<div class="grupo"><div class="rot">${p.rotuloVar || "tamanho"}</div><div class="opts">${p.variacoes.map((x,i)=>`<button class="opt" data-v="${i}" aria-pressed="${i===v}"><span>${x.nome} · ${x.porcao}</span><small>${brl(x.preco)}</small></button>`).join("")}</div></div>` : ""}
-      ${p.sabores ? `<div class="grupo"><div class="rot">sabor</div><div class="opts">${p.sabores.map((x,i)=>`<button class="opt" data-s="${i}" aria-pressed="${i===s}"><span>${x}</span></button>`).join("")}</div></div>` : ""}
+      ${p.variacoes ? `<div class="grupo"><div class="rot">${p.rotuloVar || "tamanho"}</div><div class="opts">${p.variacoes.map((x,i)=>`<button class="opt" data-v="${i}" aria-pressed="${i===v}"><span>${x.nome}${x.porcao ? " · " + x.porcao : ""}</span><small>${brl(x.preco)}</small></button>`).join("")}</div></div>` : ""}
+      ${p.sabores && p.escolha ? `<div class="grupo"><div class="rot">escolha ${p.escolha} sabores · ${atual.m.length}/${p.escolha}</div><div class="opts">${p.sabores.map((x,i)=>`<button class="opt" data-m="${i}" aria-pressed="${atual.m.includes(i)}"><span>${x}</span>${atual.m.includes(i) ? `<i data-lucide="check"></i>` : ""}</button>`).join("")}</div></div>`
+        : p.sabores ? `<div class="grupo"><div class="rot">${p.rotuloSab || "sabor"}</div><div class="opts">${p.sabores.map((x,i)=>`<button class="opt" data-s="${i}" aria-pressed="${i===s}"><span>${x}</span></button>`).join("")}</div></div>` : ""}
       <div class="j-pe">
         <div class="qtd"><button data-q="-1" aria-label="Diminuir"><i data-lucide="minus"></i></button><span>${q}</span><button data-q="1" aria-label="Aumentar"><i data-lucide="plus"></i></button></div>
-        <button class="b-add" id="addCeia"><span>adicionar à ceia</span><span>${c.total != null ? brl(c.total) : ""}</span></button>
+        <button class="b-add" id="addCeia" ${falta ? "disabled" : ""}><span>${falta ? `escolha mais ${falta}` : "adicionar à ceia"}</span><span>${c.total != null ? brl(c.total) : ""}</span></button>
       </div>
-      <a class="b-wa" target="_blank" rel="noopener" href="${wa(`Olá, Jardina! Quero encomendar:\n• ${q}x ${p.nome}${c.detalhe ? " — " + c.detalhe : ""}${c.total != null ? " — " + brl(c.total) + " (" + brl(c.total*(1-DESCONTO_PIX)) + " no PIX)" : ""}\n\nPodem me confirmar a disponibilidade?`)}"><i data-lucide="calendar-check"></i>reservar agora</a>
+      <a class="b-wa${falta ? " off" : ""}" target="_blank" rel="noopener" href="${wa(`Olá, Jardina! Quero encomendar:\n• ${q}x ${p.nome}${c.detalhe ? " — " + c.detalhe : ""}${c.total != null ? " — " + brl(c.total) + " (" + brl(c.total*(1-DESCONTO_PIX)) + " no PIX)" : ""}\n\nPodem me confirmar a disponibilidade?`)}"><i data-lucide="calendar-check"></i>reservar agora</a>
       ${c.total != null ? `<p class="pixnota">${brl(c.total*(1-DESCONTO_PIX))} no PIX</p>` : ""}
     </div>`;
   ico();
@@ -381,12 +404,15 @@ function desenhaProduto(){
 $("#janProd").addEventListener("click", e => {
   if (!atual) return;
   const o = e.target.closest(".opt"), q = e.target.closest("[data-q]");
-  if (o){ if (o.dataset.v != null) atual.v = +o.dataset.v; if (o.dataset.s != null) atual.s = +o.dataset.s; desenhaProduto(); }
+  if (o){ if (o.dataset.v != null) atual.v = +o.dataset.v; if (o.dataset.s != null) atual.s = +o.dataset.s;
+      if (o.dataset.m != null){ const k = +o.dataset.m, at = atual.m.indexOf(k);
+        if (at >= 0) atual.m.splice(at,1); else if (atual.m.length < atual.p.escolha) atual.m.push(k); }
+      desenhaProduto(); }
   else if (q){ atual.q = Math.max(1, Math.min(30, atual.q + +q.dataset.q)); desenhaProduto(); }
   else if (e.target.closest("#addCeia")){
-    const { p, v, s, q:qt } = atual, chave = `${p.id}|${v}|${s}`;
+    const { p, v, s, q:qt } = atual, m = [...atual.m].sort((a,b)=>a-b), chave = `${p.id}|${v}|${s}|${m.join(".")}`;
     const ja = ceia.find(x => x.chave === chave);
-    ja ? ja.qtd += qt : ceia.push({ chave, id:p.id, v, s, qtd:qt });
+    ja ? ja.qtd += qt : ceia.push({ chave, id:p.id, v, s, m, qtd:qt });
     salvar(); atualizaCeia(); fecharJan();
   }
 });
@@ -396,7 +422,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-abri
 function linhaCeia(x){
   const p = acha(x.id); const va = p.variacoes ? p.variacoes[x.v] : null;
   const preco = va ? va.preco : p.preco;
-  const detalhe = [va ? `${va.nome} (${va.porcao})` : (p.porcao || ""), p.sabores ? `sabor ${p.sabores[x.s]}` : ""].filter(Boolean).join(", ");
+  const detalhe = detalheDe(p, x.v, x.s, x.m);
   return { p, preco, detalhe, qtd:x.qtd };
 }
 function atualizaCeia(){

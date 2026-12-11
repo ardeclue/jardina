@@ -222,6 +222,13 @@ section[id]{scroll-margin-top:calc(var(--topo) + 8px)}
 .campos input{font:inherit;font-size:15px;color:var(--cacau);padding:13px 14px;border-radius:14px;border:1px solid var(--linha);background:#fff;width:100%}
 .b-env{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;background:var(--rosa);color:#fff;font-weight:700;font-size:15px}
 .b-env svg{width:18px;height:18px}
+.pixbox:empty{display:none}
+.pixbox{margin:6px 0 4px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--linha);text-align:center}
+.pixbox .rot{margin-bottom:10px}
+.pixbox .qr{width:184px;height:184px;margin:0 auto}
+.pixbox .qr svg{width:100%;height:100%}
+.pixbox button{margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid var(--rosa);color:var(--rosa-d);font-weight:600;font-size:14px}
+.pixbox button svg{width:16px;height:16px}
 .vazia{padding:28px 0;text-align:center;color:var(--cacau-m);font-style:italic}
 </style>
 <div class="barra" id="barra"></div>
@@ -233,6 +240,7 @@ section[id]{scroll-margin-top:calc(var(--topo) + 8px)}
     <div id="itens"></div>
     <div id="fech">
       <div class="tot"><div><span>subtotal</span><span id="sub"></span></div><div class="pix"><span>no PIX (10% off)</span><span id="pix"></span></div></div>
+      <div class="pixbox" id="pixbox"></div>
       <div class="campos">
         <input id="fNome" autocomplete="name" placeholder="Seu nome">
         <input id="fData" placeholder="Data de retirada ou entrega">
@@ -243,23 +251,26 @@ section[id]{scroll-margin-top:calc(var(--topo) + 8px)}
 </aside>
 
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 /* ===================== DADOS =====================
    preco:null → "preço a definir". destaque:true → entra no carrossel.
    img: link da foto (no Wix: URL de static.wixstatic.com). */
 const WHATSAPP = "5531972484106";
 const DESCONTO_PIX = 0.10;
+/* PIX: com a chave preenchida, a "minha ceia" mostra um QR code com o valor total já com desconto */
+const PIX = { chave:"", nome:"JARDINA", cidade:"BELO HORIZONTE" };
 const CAPA = "img/capa.jpg";   // link da foto de capa
 
 const CARDAPIO = [
   { id:"entradas", nome:"entradas", itens:[
     { id:"trio-antepastos", nome:"Trio de antepastos", desc:"", preco:null, porcao:"", img:"" },
-    { id:"guirlanda-queijinhos", destaque:true, nome:"Guirlanda de queijinhos", desc:"", preco:null, porcao:"", img:"img/guirlanda-queijinhos.jpg" },
+    { id:"guirlanda-queijinhos", destaque:true, nome:"Guirlanda de queijinhos", desc:"Queijo vegetal de castanha de caju agroecológica, tomatinho orgânico, azeitonas pretas e verdes, forrados com molho pesto de manjericão.", preco:168, porcao:"4 a 6 pessoas", img:"img/guirlanda-queijinhos.jpg" },
     { id:"empadinhas", nome:"Empadinhas", desc:"", preco:null, porcao:"", img:"img/empadinhas.jpg" },
-    { id:"salpicao", destaque:true, nome:"Salpicão", desc:"", preco:null, porcao:"", img:"img/salpicao.jpg" },
+    { id:"salpicao", destaque:true, nome:"Salpicão", desc:"Salpicão com cenoura, tofu defumado e cheiro verde orgânicos e creme de castanha de caju agroecológica.", preco:98, porcao:"4 a 6 pessoas", img:"img/salpicao.jpg" },
   ]},
   { id:"pratos", nome:"pratos", itens:[
-    { id:"abobora-recheada", destaque:true, nome:"Abóbora recheada", desc:"", preco:null, porcao:"", img:"img/abobora-recheada.jpg" },
+    { id:"abobora-recheada", destaque:true, nome:"Abóbora recheada", desc:"Abóbora moranga orgânica servida inteira, recheada com mix de cogumelos orgânicos e palmito pupunha da agricultura familiar, com creme branco de castanha de caju agroecológica.", preco:248, porcao:"8 a 10 pessoas", img:"img/abobora-recheada.jpg" },
   ]},
   { id:"tortas", nome:"tortas", itens:[
     { id:"torta-rustica", nome:"Torta rústica", img:"",
@@ -269,9 +280,9 @@ const CARDAPIO = [
     { id:"quiche-cogumelos", destaque:true, nome:"Quiche de cogumelos", desc:"", preco:null, porcao:"", img:"img/quiche-cogumelos.jpg" },
   ]},
   { id:"acompanhamentos", nome:"acompanhamentos", itens:[
-    { id:"cuscuz-tropical", nome:"Cuscuz tropical", desc:"com flocão de milho não transgênico e castanhas", preco:79, porcao:"500g", img:"" },
-    { id:"arroz-lentilha", nome:"Arroz com lentilha", desc:"", preco:55, porcao:"750g", img:"img/arroz-lentilha.jpg" },
-    { id:"farofa-abacaxi", nome:"Farofa com abacaxi", desc:"", preco:null, porcao:"", img:"img/farofa-abacaxi.jpg" },
+    { id:"trio-acompanhamentos", destaque:true, nome:"Trio (arroz, farofa e salpicão)", desc:"", preco:260, porcao:"", img:"img/arroz-lentilha.jpg" },
+    { id:"arroz-lentilha", nome:"Arroz com lentilha", desc:"Arroz branco orgânico da agricultura familiar, com lentilha e sementes tostadas.", preco:88, porcao:"4 a 6 pessoas", img:"img/arroz-lentilha.jpg" },
+    { id:"cuscuz-tropical", nome:"Cuscuz tropical", desc:"Farofa feita com flocão de milho não transgênico, da agricultura familiar, com abacaxi orgânico grelhado em cubos, castanhas e cheiro verde.", preco:88, porcao:"4 a 6 pessoas", img:"img/farofa-abacaxi.jpg" },
   ]},
   { id:"sobremesas", nome:"sobremesas", itens:[
     { id:"docinhos", destaque:true, nome:"Docinhos", img:"img/docinhos.jpg", rotuloVar:"sabor",
@@ -283,9 +294,20 @@ const CARDAPIO = [
 /* ================================================= */
 
 const $ = s => document.querySelector(s);
-const brl = v => "R$" + Math.round(v).toLocaleString("pt-BR");
+const brl = v => { const c = Math.round(v*100)/100; return "R$" + c.toLocaleString("pt-BR", { minimumFractionDigits: c % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
 const wa = m => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
 const todos = CARDAPIO.flatMap(c => c.itens);
+/* PIX copia e cola (BR Code, padrão do Banco Central) */
+const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
+const campo = (id, v) => id + String(v.length).padStart(2,"0") + v;
+function crc16(t){ let c=0xFFFF; for (let i=0;i<t.length;i++){ c^=t.charCodeAt(i)<<8; for(let j=0;j<8;j++) c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF; } return c.toString(16).toUpperCase().padStart(4,"0"); }
+function pixCodigo(valor){
+  const conta = campo("00","br.gov.bcb.pix") + campo("01", PIX.chave.trim());
+  let t = campo("00","01") + campo("26",conta) + campo("52","0000") + campo("53","986") + campo("54", valor.toFixed(2))
+        + campo("58","BR") + campo("59", semAcento(PIX.nome).slice(0,25)) + campo("60", semAcento(PIX.cidade).slice(0,15))
+        + campo("62", campo("05","***")) + "6304";
+  return t + crc16(t);
+}
 const acha = id => todos.find(p => p.id === id);
 const precoBase = p => p.variacoes ? Math.min(...p.variacoes.map(v => v.preco)) : p.preco;
 const precoTxt = p => { const b = precoBase(p); return b == null ? `<span class="ph">preço a definir</span>` : (p.variacoes ? "a partir de " : "") + brl(b); };
@@ -351,7 +373,7 @@ function desenhaProduto(){
         <div class="qtd"><button data-q="-1" aria-label="Diminuir"><i data-lucide="minus"></i></button><span>${q}</span><button data-q="1" aria-label="Aumentar"><i data-lucide="plus"></i></button></div>
         <button class="b-add" id="addCeia"><span>adicionar à ceia</span><span>${c.total != null ? brl(c.total) : ""}</span></button>
       </div>
-      <a class="b-wa" target="_blank" rel="noopener" href="${wa(`Olá, Jardina! Quero encomendar:\n• ${q}x ${p.nome}${c.detalhe ? " — " + c.detalhe : ""}${c.total != null ? " — " + brl(c.total) + " (" + brl(c.total*(1-DESCONTO_PIX)) + " no PIX)" : ""}\n\nPodem me confirmar a disponibilidade?`)}"><i data-lucide="message-circle"></i>pedir só este no WhatsApp</a>
+      <a class="b-wa" target="_blank" rel="noopener" href="${wa(`Olá, Jardina! Quero encomendar:\n• ${q}x ${p.nome}${c.detalhe ? " — " + c.detalhe : ""}${c.total != null ? " — " + brl(c.total) + " (" + brl(c.total*(1-DESCONTO_PIX)) + " no PIX)" : ""}\n\nPodem me confirmar a disponibilidade?`)}"><i data-lucide="calendar-check"></i>reservar agora</a>
       ${c.total != null ? `<p class="pixnota">${brl(c.total*(1-DESCONTO_PIX))} no PIX</p>` : ""}
     </div>`;
   ico();
@@ -390,7 +412,16 @@ function atualizaCeia(){
   $("#itens").innerHTML = n ? L.map((i,k)=>`<div class="it"><b>${i.p.nome}</b><div class="qtd"><button data-k="${k}" data-d="-1" aria-label="Diminuir"><i data-lucide="minus"></i></button><span>${i.qtd}</span><button data-k="${k}" data-d="1" aria-label="Aumentar"><i data-lucide="plus"></i></button></div><small>${[i.detalhe, i.preco!=null?brl(i.preco*i.qtd):"preço a definir"].filter(Boolean).join(" · ")}</small></div>`).join("") : `<p class="vazia">Sua ceia ainda está vazia.</p>`;
   $("#sub").textContent = sub ? brl(sub) + (aDef ? " + itens a definir" : "") : "a definir";
   $("#pix").textContent = sub ? brl(sub*(1-DESCONTO_PIX)) : "—";
+  desenhaPix(sub && !aDef ? Math.round(sub*(1-DESCONTO_PIX)*100)/100 : 0);
   montaEnvio(); ico();
+}
+function desenhaPix(valor){
+  const box = $("#pixbox");
+  if (!PIX.chave || !valor || !window.qrcode) { box.innerHTML = ""; return; }
+  const cod = pixCodigo(valor), qr = qrcode(0, "M"); qr.addData(cod); qr.make();
+  box.innerHTML = `<div class="rot">PIX · ${brl(valor)}</div><div class="qr">${qr.createSvgTag({ cellSize:4, margin:2, scalable:true })}</div>
+    <button type="button" id="copiaPix"><i data-lucide="copy"></i>copiar código PIX</button>`;
+  $("#copiaPix").onclick = async () => { try { await navigator.clipboard.writeText(cod); $("#copiaPix").lastChild.textContent = "código copiado"; } catch(e) { prompt("Código PIX:", cod); } };
 }
 function montaEnvio(){
   const L = ceia.map(linhaCeia), sub = L.reduce((a,i)=>a+(i.preco||0)*i.qtd,0);

@@ -127,6 +127,27 @@ a{color:inherit;text-decoration:none}
 </style>
 <main class="wrap" id="menu"></main>
 
+<!-- QUEM FAZ -->
+<style>
+.quem{padding:54px 20px 0}
+.quem .cartao{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;background:var(--creme);border:1px solid var(--linha);border-radius:24px;padding:14px}
+.quem img{width:132px;height:176px;object-fit:cover;object-position:50% 30%;border-radius:18px;display:block}
+.quem h2{font-size:24px;color:var(--rosa);margin-bottom:8px}
+.quem p{font-size:14px;line-height:1.5}
+.quem p+p{margin-top:8px}
+@media (max-width:360px){.quem .cartao{grid-template-columns:1fr}.quem img{width:100%;height:240px}}
+</style>
+<section class="wrap quem" id="quem-faz">
+  <div class="cartao">
+    <img src="img/elena.jpg" alt="Elena, da Jardina Encantos" loading="lazy">
+    <div>
+      <h2 class="titulo">quem faz</h2>
+      <p>Elena é mãe do Noah, empreendedora, trabalha com cozinha, agroecologia e sustentabilidade, com foco em minimização de impactos ambientais.</p>
+      <p>Criou a Jardina Encantos em 2023, uma cozinha e bufê sustentável, vegetal e agroecológico.</p>
+    </div>
+  </div>
+</section>
+
 <!-- MANIFESTO -->
 <style>
 .manifesto{position:relative;overflow:hidden;background:var(--rosa);color:var(--creme);margin-top:50px;padding:56px 0}
@@ -250,39 +271,39 @@ const CAPA = "img/capa.jpg";   // link da foto de capa
 
 const CARDAPIO = [
   { id:"entradas", nome:"entradas", itens:[
-    { id:"trio-antepastos", nome:"Trio de antepastos", img:"img/trio-antepastos.jpg", preco:107, porcao:"3 unid de 220g",
+    { id:"trio-antepastos", nome:"Trio de antepastos", img:"img/trio-antepastos.jpg", preco:120, porcao:"3 unid de 220g",
       desc:"Três potinhos de 220g cada, pra você escolher entre os seguintes sabores:",
       escolha:3, sabores:["Antepasto de abobrinha com cogumelos","Ceviche de coco","Pesto de manjericão","Maionese de abacate","Patê de beterraba com alho assado"] },
-    { id:"guirlanda-queijinhos", destaque:true, nome:"Guirlanda de queijinhos", preco:168, porcao:"4 a 6 pessoas", img:"img/guirlanda-queijinhos.jpg",
+    { id:"guirlanda-queijinhos", destaque:true, nome:"Guirlanda de queijinhos", preco:190, porcao:"4 a 6 pessoas", img:"img/guirlanda-queijinhos.jpg",
       desc:"Guirlanda de queijinhos vegetais de castanha de caju agroecológica, tomate cereja orgânico, azeitonas pretas e verdes, forrada com um refrescante molho pesto de manjericão." },
-    { id:"empadinhas", nome:"Empadinhas", preco:71, porcao:"12 unidades", img:"img/empadinhas.jpg",
+    { id:"empadinhas", nome:"Empadinhas", preco:80, porcao:"12 unidades", img:"img/empadinhas.jpg",
       desc:"Massa sem glúten de grão de bico e azeite extra virgem, com recheio de creme de castanha fermentado, molho pesto de manjericão e abobrinha" },
-    { id:"salpicao", destaque:true, nome:"Salpicão", preco:98, porcao:"4 a 6 pessoas", img:"img/salpicao.jpg",
+    { id:"salpicao", destaque:true, nome:"Salpicão", preco:110, porcao:"4 a 6 pessoas", img:"img/salpicao.jpg",
       desc:"Salpicão com cenoura orgânica, tofu defumado, cheiro verde orgânico e creme de castanha de caju agroecológica." },
   ]},
   { id:"pratos", nome:"pratos", itens:[
-    { id:"abobora-recheada", destaque:true, nome:"Abóbora recheada", preco:248, porcao:"8 a 10 pessoas", img:"img/abobora-recheada.jpg",
+    { id:"abobora-recheada", destaque:true, nome:"Abóbora recheada", preco:280, porcao:"8 a 10 pessoas", img:"img/abobora-recheada.jpg",
       desc:"Abóbora moranga orgânica servida inteira, recheada com mix de cogumelos orgânicos e palmito pupunha da agricultura familiar, com creme branco de castanha de caju agroecológica." },
   ]},
   { id:"tortas", nome:"tortas", itens:[
-    { id:"torta-rustica", nome:"Torta rústica", preco:170, porcao:"8 a 12 fatias", img:"img/torta-rustica.jpg",
+    { id:"torta-rustica", nome:"Torta rústica", preco:190, porcao:"8 a 12 fatias", img:"img/torta-rustica.jpg",
       desc:"Massa crocante semi integral de farinhas orgânicas, recheio de creme de castanha de caju agroecológica fermentado, nos sabores: pesto de manjericão e abobrinha; berinjela com cebola roxa caramelizada e lascas de castanha; mix de cogumelos",
       sabores:["pesto de manjericão e abobrinha", "berinjela com cebola roxa caramelizada e lascas de castanha", "mix de cogumelos"] },
-    { id:"quiche-sem-gluten", destaque:true, nome:"Quiche sem glúten", preco:170, porcao:"8 a 12 fatias", img:"img/quiche-cogumelos.jpg",
+    { id:"quiche-sem-gluten", destaque:true, nome:"Quiche sem glúten", preco:190, porcao:"8 a 12 fatias", img:"img/quiche-cogumelos.jpg",
       desc:"Massa de grão de bico e azeite extra virgem, recheio de creme de castanha de caju agroecológica fermentado, nos sabores: pesto de manjericão e abobrinha; berinjela com cebola roxa caramelizada e lascas de castanha; mix de cogumelos",
       sabores:["pesto de manjericão e abobrinha", "berinjela com cebola roxa caramelizada e lascas de castanha", "mix de cogumelos"] },
   ]},
   { id:"acompanhamentos", nome:"acompanhamentos", itens:[
-    { id:"trio-acompanhamentos", destaque:true, nome:"Trio (arroz, farofa e salpicão)", desc:"", preco:250, porcao:"", img:"img/arroz-lentilha.jpg" },
-    { id:"arroz-lentilha", nome:"Arroz com lentilha", preco:88, porcao:"4 a 6 pessoas", img:"img/arroz-lentilha.jpg",
+    { id:"trio-acompanhamentos", destaque:true, nome:"Trio (arroz, farofa e salpicão)", desc:"", preco:280, porcao:"", img:"img/arroz-lentilha.jpg" },
+    { id:"arroz-lentilha", nome:"Arroz com lentilha", preco:100, porcao:"4 a 6 pessoas", img:"img/arroz-lentilha.jpg",
       desc:"Arroz branco orgânico da agricultura familiar, com lentilha e sementes tostadas." },
-    { id:"cuscuz-tropical", nome:"Cuscuz tropical", preco:88, porcao:"4 a 6 pessoas", img:"img/farofa-abacaxi.jpg",
+    { id:"cuscuz-tropical", nome:"Cuscuz tropical", preco:100, porcao:"4 a 6 pessoas", img:"img/farofa-abacaxi.jpg",
       desc:"Farofa feita com flocão de milho da agricultura familiar, abacaxi orgânico grelhado em cubos, castanhas e cheiro verde." },
   ]},
   { id:"sobremesas", nome:"sobremesas", itens:[
     { id:"torta-jardina", destaque:true, nome:"Torta Jardina", img:"img/torta-jardina.jpg", rotuloSab:"recheio",
       desc:"Base de maçã com tâmaras e castanhas, recheio de creme de baunilha ou frutas vermelhas, finalizada com frutas frescas e flores comestíveis.",
-      variacoes:[ {nome:"25cm", porcao:"", preco:170}, {nome:"18cm", porcao:"", preco:143} ],
+      variacoes:[ {nome:"25cm", porcao:"", preco:190}, {nome:"18cm", porcao:"", preco:160} ],
       sabores:["creme de baunilha","frutas vermelhas"] },
     { id:"docinhos", nome:"Docinhos", img:"img/docinhos.jpg", rotuloVar:"sabor",
       desc:"Os doces são adoçados com frutas, não contém açúcar. Adequados para crianças à partir de 9 meses de idade.",

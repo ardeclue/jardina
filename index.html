@@ -236,6 +236,7 @@ a{color:inherit;text-decoration:none}
 .pixbox .qr svg{width:100%;height:100%}
 .pixbox button{margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid var(--rosa);color:var(--rosa-d);font-weight:600;font-size:14px}
 .pixbox button svg{width:16px;height:16px}
+.avisoenv{margin-top:12px;text-align:center;font-size:13px;line-height:1.4;color:var(--cacau-m)}
 .vazia{padding:28px 0;text-align:center;color:var(--cacau-m);font-style:italic}
 </style>
 <div class="barra" id="barra"></div>
@@ -252,7 +253,8 @@ a{color:inherit;text-decoration:none}
         <input id="fNome" autocomplete="name" placeholder="Seu nome">
         <input id="fData" placeholder="Data de retirada ou entrega">
       </div>
-      <a class="b-env" id="enviar" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>enviar pedido no WhatsApp</a>
+      <a class="b-env" id="enviar" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>enviar para confirmar meu pedido</a>
+      <p class="avisoenv">Envie para confirmar seu pedido: a lista com os valores vai pronta no WhatsApp. Se já pagou no PIX, anexe o comprovante na conversa.</p>
     </div>
   </div>
 </aside>
@@ -472,7 +474,7 @@ function montaEnvio(){
   const nome = $("#fNome").value.trim(), data = $("#fData").value.trim();
   let m = `Olá, Jardina!${nome ? " Aqui é " + nome + "." : ""} Quero encomendar minha ceia:\n\n`;
   m += L.map(i => `• ${i.qtd}x ${i.p.nome}${i.detalhe ? " — " + i.detalhe : ""}${i.preco!=null ? " — " + brl(i.preco*i.qtd) : ""}`).join("\n");
-  if (sub) m += `\n\nSubtotal: ${brl(sub)}\nNo PIX (10% off): ${brl(sub*(1-DESCONTO_PIX))}`;
+  if (sub) m += `\n\nSubtotal: ${brl(sub)}\nNo PIX (10% off): ${brl(sub*(1-DESCONTO_PIX))}\nPagamento: PIX (comprovante em anexo)`;
   if (data) m += `\nRetirada/entrega: ${data}`;
   m += `\n\nPodem me confirmar a disponibilidade?`;
   $("#enviar").href = wa(m);
